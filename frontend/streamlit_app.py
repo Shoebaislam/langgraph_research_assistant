@@ -1,0 +1,15 @@
+import streamlit as st
+import requests
+
+st.title("LangGraph Research Assistant")
+
+question = st.text_input("Ask question")
+
+if st.button("Submit"):
+
+    response = requests.post(
+        "http://127.0.0.1:8000/ask",
+        json={"question": question}
+    )
+
+    st.write(response.json()["answer"])
